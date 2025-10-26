@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>I18N Products</title>
+    <style>
+        .search-form {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 5px;
+        }
+        .search-form input[type="text"] {
+            padding: 5px 10px;
+            width: 300px;
+        }
+        .search-form button {
+            padding: 5px 15px;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+<h2>Danh sách sản phẩm theo ngôn ngữ</h2>
+
+<div class="search-form">
+    <form method="get" th:action="@{/i18n-products}">
+        <label>Language:
+            <select name="lang">
+                <option th:value="'VI'" th:selected="${lang=='VI'}">Tiếng Việt</option>
+                <option th:value="'EN'" th:selected="${lang=='EN'}">English</option>
+                <option th:value="'FR'" th:selected="${lang=='FR'}">Français</option>
+            </select>
+        </label>
+
+        <label style="margin-left: 15px;">
+            Tìm kiếm:
+            <input type="text" name="search" th:value="${search}"
+                   placeholder="Nhập tên sản phẩm hoặc danh mục...">
+        </label>
+
+        <button type="submit">Tìm kiếm</button>
+        <a href="/" style="margin-left: 10px;">Home</a>
+    </form>
+</div>
+
+<p th:if="${search != null and !search.isEmpty()}" style="color: #666;">
+    Kết quả tìm kiếm cho: "<strong th:text="${search}"></strong>"
+    (Ngôn ngữ: <strong th:text="${lang}"></strong>)
+</p>
+
+<table border="1" cellpadding="6" style="margin-top: 10px; width: 100%;">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Product Name (theo [[${lang}]])</th>
+        <th>Category Name (theo [[${lang}]])</th>
+        <th>Price</th>
+        <th>Weight</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="r : ${rows}">
+        <td th:text="${r[0]}">1</td>
+        <td th:text="${r[1]}">Laptop</td>
+        <td th:text="${r[2]}">Electronics</td>
+        <td th:text="${r[3]}">1000</td>
+        <td th:text="${r[4]}">2.5</td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(rows)}">
+        <td colspan="5" style="text-align: center; color: #999;">
+            Không tìm thấy sản phẩm nào
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
